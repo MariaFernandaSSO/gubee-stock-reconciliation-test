@@ -43,5 +43,7 @@ public interface StockEventRepository {
         String marketplace,
         EventType type
     );
+
+    List<StockEvent> findAll();
 }
 

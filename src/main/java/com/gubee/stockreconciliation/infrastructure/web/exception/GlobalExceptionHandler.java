@@ -1,6 +1,7 @@
 package com.gubee.stockreconciliation.infrastructure.web.exception;
 
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -79,11 +80,21 @@ public class GlobalExceptionHandler {
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
+    @Schema(description = "Standard error response")
     public static class ErrorResponse {
+        @Schema(description = "Timestamp when the error occurred", example = "2026-05-28T10:00:01Z")
         private Instant timestamp;
+
+        @Schema(description = "HTTP status code", example = "400")
         private int status;
+
+        @Schema(description = "Error type", example = "Validation Failed")
         private String error;
+
+        @Schema(description = "Human-readable error message", example = "Invalid request parameters")
         private String message;
+
+        @Schema(description = "Detailed field-level errors (only for validation failures)")
         private Map<String, String> details;
     }
 }

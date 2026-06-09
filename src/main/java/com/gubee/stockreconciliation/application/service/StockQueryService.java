@@ -53,6 +53,13 @@ public class StockQueryService {
             .toList();
     }
 
+    public List<InconsistencyResponse> getAllEvents() {
+        return stockEventRepository.findAll()
+            .stream()
+            .map(this::toInconsistencyResponse)
+            .toList();
+    }
+
     public List<InconsistencyResponse> getEventsByStatus(EventStatus status) {
         return stockEventRepository.findByStatus(status)
             .stream()

@@ -106,6 +106,14 @@ public class StockEventRepositoryAdapter implements StockEventRepository {
     }
 
     @Override
+    public List<StockEvent> findAll() {
+        return stockEventJpaRepository.findAll()
+            .stream()
+            .map(this::toDomain)
+            .toList();
+    }
+
+    @Override
     public Optional<StockEvent> findProcessedRestorationOrCancellation(
         String accountId,
         String sku,
